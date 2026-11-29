@@ -1,7 +1,7 @@
 :# Questa/ModelSim flow, patterned after /home/thanhvuong/UVM/sim/Makefile
 
 TB_NAME       ?= tb_top
-TESTNAME  ?= base_test
+TESTNAME  ?= spi_base_test
 UVM_VERBOSITY ?= UVM_LOW
 TESTNAME      ?= $(UVM_TESTNAME)
 

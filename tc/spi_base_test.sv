@@ -28,7 +28,7 @@ function void build_phase(uvm_phase phase);
     // Tests can override test_cfg after super.build_phase(); the environment
     // receives the same object handle and can pass it to sequences.
     uvm_config_db#(spi_test_cfg)::set(this, "spi_env", "test_cfg", test_cfg);
-endfunction : build_phase   
+endfunction : build_phase
 
 extern virtual function void configure_apb_agent();
 extern function new(string name = "spi_test_base", uvm_component parent = null);
