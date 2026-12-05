@@ -5,6 +5,7 @@ class spi_base_test extends uvm_test;
 //Component nembers for the test class.
 spi_env_cfg env_cfg;
 spi_test_cfg test_cfg;
+spi_env spi_env_h;
 
 //Method to build the test class.
 function void build_phase(uvm_phase phase);
@@ -28,6 +29,9 @@ function void build_phase(uvm_phase phase);
     // Tests can override test_cfg after super.build_phase(); the environment
     // receives the same object handle and can pass it to sequences.
     uvm_config_db#(spi_test_cfg)::set(this, "spi_env", "test_cfg", test_cfg);
+
+    // Create the environment after its configuration has been published.
+    spi_env_h = spi_env::type_id::create("spi_env", this);
 endfunction : build_phase
 
 extern virtual function void configure_apb_agent();
