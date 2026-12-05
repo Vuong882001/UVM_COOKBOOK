@@ -1,6 +1,6 @@
-class spi_test_base extends uvm_test;
+class spi_base_test extends uvm_test;
 // UVM factory registration macro for the test class.
-`uvm_component_utils(spi_test_base);
+`uvm_component_utils(spi_base_test);
 
 //Component nembers for the test class.
 spi_env_cfg env_cfg;
@@ -31,16 +31,16 @@ function void build_phase(uvm_phase phase);
 endfunction : build_phase
 
 extern virtual function void configure_apb_agent();
-extern function new(string name = "spi_test_base", uvm_component parent = null);
+extern function new(string name = "spi_base_test", uvm_component parent = null);
 
-endclass : spi_test_base
+endclass : spi_base_test
 
-function spi_test_base::new(string name = "spi_test_base", uvm_component parent = null);
+function spi_base_test::new(string name = "spi_base_test", uvm_component parent = null);
  super.new(name, parent);
 endfunction
 
 // This can be overloaded by extensions to this base class
-function void spi_test_base::configure_apb_agent();
+function void spi_base_test::configure_apb_agent();
  //cfg.active = UVM_ACTIVE;
  //cfg.has_functional_coverage = 0;
  //cfg.has_scoreboard = 0;
