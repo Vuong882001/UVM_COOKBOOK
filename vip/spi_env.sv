@@ -1,9 +1,10 @@
 // UVM environment for the SPI controller.
-// Agent/scoreboard components can be added here as their classes are created.
 class spi_env extends uvm_env;
   `uvm_component_utils(spi_env)
 
-  spi_env_cfg spi_cfg;
+  spi_env_cfg   spi_cfg;
+  apb_agent_cfg apb_cfg;
+  apb_agent     apb_agent_h;
 
   function new(string name = "spi_env", uvm_component parent = null);
     super.new(name, parent);
@@ -27,8 +28,17 @@ class spi_env extends uvm_env;
                         spi_cfg.has_scoreboard, spi_cfg.has_coverage),
               UVM_LOW)
 
-    // Build APB/SPI agents, IRQ monitor, scoreboard, and coverage here when
-    // their UVM component classes are added to vip_pkg.
+    if (spi_cfg.has_apb_agent) begin
+      apb_cfg = apb_agent_cfg::type_id::create("apb_cfg");
+      apb_cfg.vif       = spi_cfg.apb_vif;
+      apb_cfg.is_active = spi_cfg.apb_agent_active;
+
+      if (!apb_cfg.validate())
+        `uvm_fatal("APB_AGENT_CFG", "APB agent configuration is invalid")
+
+      uvm_config_db#(apb_agent_cfg)::set(this, "apb_agent_h", "cfg", apb_cfg);
+      apb_agent_h = apb_agent::type_id::create("apb_agent_h", this);
+    end
   endfunction : build_phase
 
 endclass : spi_env

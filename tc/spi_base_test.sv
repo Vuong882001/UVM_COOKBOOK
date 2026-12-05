@@ -36,7 +36,7 @@ endfunction : build_phase
 
 extern virtual function void configure_apb_agent();
 extern function new(string name = "spi_base_test", uvm_component parent = null);
-
+extern function void report_phase(uvm_phase phase);
 endclass : spi_base_test
 
 function spi_base_test::new(string name = "spi_base_test", uvm_component parent = null);
@@ -54,5 +54,31 @@ function void spi_base_test::configure_apb_agent();
  //cfg.range[0] = 32'h18;
 endfunction : configure_apb_agent
 
+function void spi_base_test::report_phase(uvm_phase phase);
+
+    uvm_report_server report_server;
+    int error_count;
+    int fatal_count;
+
+    super.report_phase(phase);
+
+    report_server = uvm_report_server::get_server();
+
+    error_count = report_server.get_severity_count(UVM_ERROR);
+    fatal_count = report_server.get_severity_count(UVM_FATAL);
+
+    if ((error_count > 0) || (fatal_count > 0)) begin
+        `uvm_info("TEST_RESULT",
+                  $sformatf("TEST FAILED! Errors=%0d, Fatals=%0d",
+                            error_count, fatal_count),
+                  UVM_NONE)
+    end
+    else begin
+        `uvm_info("TEST_RESULT",
+                  "TEST PASSED!",
+                  UVM_NONE)
+    end
+
+endfunction : report_phase
 
 
