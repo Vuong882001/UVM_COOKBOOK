@@ -30,9 +30,9 @@ class apb_agent extends uvm_agent;
     monitor_h = apb_monitor::type_id::create("monitor_h", this);
 
     if (cfg.is_active == UVM_ACTIVE) begin
-      //uvm_config_db#(virtual apb_if)::set(this, "driver_h", "vif", vif);
+      uvm_config_db#(virtual apb_if)::set(this, "driver_h", "vif", vif);
       //sequencer_h = uvm_sequencer#(uvm_sequence_item)::type_id::create("sequencer_h", this);
-      //driver_h    = apb_driver::type_id::create("driver_h", this);
+      driver_h    = apb_driver::type_id::create("driver_h", this);
     end
   endfunction : build_phase
 

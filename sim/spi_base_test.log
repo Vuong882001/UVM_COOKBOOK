@@ -1,5 +1,5 @@
 # vsim -l spi_base_test.log -assertdebug -c tb_top "+UVM_TESTNAME=spi_base_test" "+UVM_VERBOSITY=UVM_LOW" -do "log -r /*; run -all;" 
-# Start time: 22:31:14 on Dec 12,2026
+# Start time: 22:40:17 on Dec 12,2026
 # ** Note: (vsim-3813) Design is being optimized due to module recompilation...
 # ** Warning: (vopt-2009) At least one design unit was compiled with optimization level -O0 or -O1.
 # Use vdir -l command to find such design units.
@@ -57,22 +57,40 @@
 # 
 # UVM_INFO @ 0: reporter [RNTST] Running test spi_base_test...
 # UVM_INFO ../vip/spi_env.sv(25) @ 0: uvm_test_top.spi_env [SPI_ENV_CFG] Loaded SPI environment config (APB active=1, SPI active=1, scoreboard=1, coverage=1)
+# UVM_INFO ../tc/spi_base_test.sv(60) @ 0: uvm_test_top [TOPOLOGY] Printing UVM component topology...
+# UVM_INFO @ 0: reporter [UVMTOP] UVM testbench topology:
+# ----------------------------------------------------------
+# Name                   Type                    Size  Value
+# ----------------------------------------------------------
+# uvm_test_top           spi_base_test           -     @484 
+#   spi_env              spi_env                 -     @504 
+#     apb_agent_h        apb_agent               -     @517 
+#       driver_h         apb_driver              -     @537 
+#         rsp_port       uvm_analysis_port       -     @552 
+#         seq_item_port  uvm_seq_item_pull_port  -     @544 
+#       monitor_h        apb_monitor             -     @529 
+# ----------------------------------------------------------
+# 
 # UVM_INFO ../vip/apb_monitor.sv(18) @ 0: uvm_test_top.spi_env.apb_agent_h.monitor_h [APB_MON] APB monitor skeleton started
-# UVM_INFO ../tc/spi_base_test.sv(77) @ 0: uvm_test_top [TEST_RESULT] TEST PASSED!
+# UVM_INFO ../vip/apb_driver.sv(18) @ 0: uvm_test_top.spi_env.apb_agent_h.driver_h [APB_DRV] APB driver skeleton started
+# UVM_INFO ../tc/spi_base_test.sv(84) @ 0: uvm_test_top [TEST_RESULT] TEST PASSED!
 # 
 # --- UVM Report Summary ---
 # 
 # ** Report counts by severity
-# UVM_INFO :    4
+# UVM_INFO :    7
 # UVM_WARNING :    0
 # UVM_ERROR :    0
 # UVM_FATAL :    0
 # ** Report counts by id
+# [APB_DRV]     1
 # [APB_MON]     1
 # [RNTST]     1
 # [SPI_ENV_CFG]     1
 # [TEST_RESULT]     1
+# [TOPOLOGY]     1
+# [UVMTOP]     1
 # ** Note: $finish    : /home/thanhvuong/questasim/linux_x86_64/../verilog_src/uvm-1.1d/src/base/uvm_root.svh(430)
 #    Time: 0 ps  Iteration: 215  Instance: /tb_top
-# End time: 22:31:21 on Dec 12,2026, Elapsed time: 0:00:07
+# End time: 22:40:20 on Dec 12,2026, Elapsed time: 0:00:03
 # Errors: 0, Warnings: 1

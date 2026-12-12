@@ -1,4 +1,4 @@
-class spi_base_test extends uvm_test;
+class base_test extends uvm_test;
 // UVM factory registration macro for the test class.
 `uvm_component_utils(spi_base_test);
 
@@ -37,14 +37,15 @@ endfunction : build_phase
 extern virtual function void configure_apb_agent();
 extern function new(string name = "spi_base_test", uvm_component parent = null);
 extern function void report_phase(uvm_phase phase);
-endclass : spi_base_test
+extern function void end_of_elaboration_phase(uvm_phase phase);
+endclass : base_test
 
-function spi_base_test::new(string name = "spi_base_test", uvm_component parent = null);
+function base_test::new(string name = "base_test", uvm_component parent = null);
  super.new(name, parent);
 endfunction
 
 // This can be overloaded by extensions to this base class
-function void spi_base_test::configure_apb_agent();
+function void base_test::configure_apb_agent();
  //cfg.active = UVM_ACTIVE;
  //cfg.has_functional_coverage = 0;
  //cfg.has_scoreboard = 0;
@@ -54,7 +55,13 @@ function void spi_base_test::configure_apb_agent();
  //cfg.range[0] = 32'h18;
 endfunction : configure_apb_agent
 
-function void spi_base_test::report_phase(uvm_phase phase);
+function void base_test::end_of_elaboration_phase(uvm_phase phase);
+    super.end_of_elaboration_phase(phase);
+    `uvm_info("TOPOLOGY", "Printing UVM component topology...", UVM_NONE)
+    uvm_top.print_topology();
+endfunction : end_of_elaboration_phase
+
+function void base_test::report_phase(uvm_phase phase);
 
     uvm_report_server report_server;
     int error_count;
