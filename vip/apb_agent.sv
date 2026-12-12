@@ -4,7 +4,7 @@ class apb_agent extends uvm_agent;
   apb_agent_cfg cfg;
   virtual apb_if vif;
 
-  uvm_sequencer #(uvm_sequence_item) sequencer_h;
+  //uvm_sequencer #(uvm_sequence_item) sequencer_h;
   apb_driver    driver_h;
   apb_monitor   monitor_h;
 
@@ -30,15 +30,15 @@ class apb_agent extends uvm_agent;
     monitor_h = apb_monitor::type_id::create("monitor_h", this);
 
     if (cfg.is_active == UVM_ACTIVE) begin
-      uvm_config_db#(virtual apb_if)::set(this, "driver_h", "vif", vif);
-      sequencer_h = uvm_sequencer#(uvm_sequence_item)::type_id::create("sequencer_h", this);
-      driver_h    = apb_driver::type_id::create("driver_h", this);
+      //uvm_config_db#(virtual apb_if)::set(this, "driver_h", "vif", vif);
+      //sequencer_h = uvm_sequencer#(uvm_sequence_item)::type_id::create("sequencer_h", this);
+      //driver_h    = apb_driver::type_id::create("driver_h", this);
     end
   endfunction : build_phase
 
   function void connect_phase(uvm_phase phase);
     super.connect_phase(phase);
-    if (cfg.is_active == UVM_ACTIVE)
-      driver_h.seq_item_port.connect(sequencer_h.seq_item_export);
+    //if (cfg.is_active == UVM_ACTIVE)
+    //  driver_h.seq_item_port.connect(sequencer_h.seq_item_export);
   endfunction : connect_phase
 endclass : apb_agent
